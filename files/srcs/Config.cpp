@@ -6,9 +6,9 @@
 #include <vector>
 #include <cstdlib>
 
-//
+/*
 #include <set>
-//
+*/
 
 Config::Config() {}
 
@@ -101,21 +101,21 @@ void Config::_parseServerBlock(const std::string& block, ServerConfig& config) {
 	// Track character position in block to correctly find each location's { }
 	size_t block_search_pos = 0;
 	std::vector<std::string> lines = _split(block, '\n');
-	//
+	/*
 	std::set<int> seen_ports;
-	//
+	*/
 	for (size_t i = 0; i < lines.size(); ++i)
 	{
 		std::string line = _trim(lines[i]);
 		if (line.empty() || line[0] == '#') continue;
-		//
+		/*
 		if (seen_ports.count(lines[i].port))
 		{
 			std::cerr << "Error: duplicate listen port " << lines[i].port << std::endl;
 			throw std::runtime_error("Duplicate port in config");
 		}
 		seen_ports.insert(lines[i].port);
-		//
+		*/
 		if (line.find("listen") == 0)
 		{
 			std::vector<std::string> tokens = _split(line, ' ');
